@@ -1,5 +1,5 @@
-import 'package:note_taking_app_new/core/services/db/db_service.dart';
-import 'package:note_taking_app_new/features/note/data/models/note_model.dart';
+import 'package:mindtap/core/services/db/db_service.dart';
+import 'package:mindtap/features/note/data/models/note_model.dart';
 import 'package:objectbox/objectbox.dart';
 
 class NoteLocalDataSource {

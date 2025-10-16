@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:go_router/go_router.dart';
-import 'package:note_taking_app_new/features/note/presentation/bloc/note_bloc.dart';
+import 'package:mindtap/features/note/presentation/bloc/note_bloc.dart';
 
 import '../../../../core/config/route_constant.dart';
 import '../../../../core/di/injector.dart';

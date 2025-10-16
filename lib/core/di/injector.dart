@@ -1,8 +1,8 @@
 import 'package:get_it/get_it.dart';
-import 'package:note_taking_app_new/core/services/db/db_service.dart';
-import 'package:note_taking_app_new/features/note/domain/usecases/get_all_notes.dart';
-import 'package:note_taking_app_new/features/note/presentation/bloc/note_bloc.dart';
-import 'package:note_taking_app_new/features/note/presentation/editNoteBloc/edit_note_bloc.dart';
+import 'package:mindtap/core/services/db/db_service.dart';
+import 'package:mindtap/features/note/domain/usecases/get_all_notes.dart';
+import 'package:mindtap/features/note/presentation/bloc/note_bloc.dart';
+import 'package:mindtap/features/note/presentation/editNoteBloc/edit_note_bloc.dart';
 
 import '../../features/note/data/datasouraces/note_local_datasource.dart';
 import '../../features/note/data/repositiries/note_repository_impl.dart';

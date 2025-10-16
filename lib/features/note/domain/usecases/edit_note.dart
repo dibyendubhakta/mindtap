@@ -1,5 +1,5 @@
-import 'package:note_taking_app_new/features/note/domain/entities/note.dart';
-import 'package:note_taking_app_new/features/note/domain/repositories/note_repository.dart';
+import 'package:mindtap/features/note/domain/entities/note.dart';
+import 'package:mindtap/features/note/domain/repositories/note_repository.dart';
 
 class EditNote {
   NoteRepository _noteRepository;

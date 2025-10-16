@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:note_taking_app_new/core/config/app_router.dart';
+import 'package:mindtap/core/config/app_router.dart';
 
 import 'core/di/injector.dart';
 

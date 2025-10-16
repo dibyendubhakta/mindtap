@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:note_taking_app_new/core/utils/debouncer.dart';
+import 'package:mindtap/core/utils/debouncer.dart';
 
 import '../../domain/entities/note.dart';
 import '../../domain/usecases/save_note.dart';

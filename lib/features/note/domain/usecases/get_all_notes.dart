@@ -1,4 +1,4 @@
-import 'package:note_taking_app_new/features/note/domain/entities/note.dart';
+import 'package:mindtap/features/note/domain/entities/note.dart';
 
 import '../repositories/note_repository.dart';
 

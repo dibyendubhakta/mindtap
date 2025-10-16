@@ -1,5 +1,5 @@
-import 'package:note_taking_app_new/features/note/data/models/note_model.dart';
-import 'package:note_taking_app_new/features/note/domain/entities/note.dart';
+import '../../domain/entities/note.dart';
+import '../models/note_model.dart';
 
 extension NoteModelMapper on NoteModel {
   Note toDomain() {

@@ -1,5 +1,5 @@
-import 'package:note_taking_app_new/features/note/data/mapper/note_mapper.dart';
-import 'package:note_taking_app_new/features/note/domain/entities/note.dart';
+import 'package:mindtap/features/note/data/mapper/note_mapper.dart';
+import 'package:mindtap/features/note/domain/entities/note.dart';
 
 import '../../domain/repositories/note_repository.dart';
 import '../datasouraces/note_local_datasource.dart';

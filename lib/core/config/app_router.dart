@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
-import 'package:note_taking_app_new/core/config/route_constant.dart';
-import 'package:note_taking_app_new/features/note/domain/entities/note.dart';
-import 'package:note_taking_app_new/features/note/presentation/pages/edit_note.dart';
+import 'package:mindtap/core/config/route_constant.dart';
+import 'package:mindtap/features/note/domain/entities/note.dart';
+import 'package:mindtap/features/note/presentation/pages/edit_note.dart';
 
 import '../../features/note/presentation/pages/home.dart';
 
