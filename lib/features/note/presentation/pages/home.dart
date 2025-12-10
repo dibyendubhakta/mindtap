@@ -36,7 +36,20 @@ class _HomeState extends State<Home> {
             );
           },
         ),
-        appBar: AppBar(title: Text("Home")),
+        appBar: AppBar(
+          title: Text("Home"),
+          actionsPadding: const EdgeInsets.symmetric(horizontal: 15),
+          actions: [
+            CircleAvatar(
+              child: InkWell(
+                onTap: () {
+                  context.pushNamed(RouteConstant.loginPathName);
+                },
+                child: Icon(Icons.g_mobiledata),
+              ),
+            ),
+          ],
+        ),
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15.0),
