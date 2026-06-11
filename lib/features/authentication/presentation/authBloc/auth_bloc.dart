@@ -3,37 +3,44 @@ import 'dart:io';
 
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:googleapis/drive/v3.dart' as drive;
 import 'package:meta/meta.dart';
 import 'package:mindtap/core/services/db/db_service.dart';
-import 'package:mindtap/features/authentication/domain/usecases/sign_in_with_google.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
+import 'package:mindtap/features/authentication/presentation/authBloc/google_service.dart';
 
 part 'auth_event.dart';
 part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  SignInWithGoogle signInWithGoogle;
+  // SignInWithGoogle signInWithGoogle;
+  DbServices _dbService;
+  final GoogleDriveService _googleDriveService = GoogleDriveService();
 
-  AuthBloc({required this.signInWithGoogle}) : super(AuthInitial()) {
+  AuthBloc(this._dbService) : super(AuthInitial()) {
     on<SignInWithGoogleEvent>(_signInWithGoogleEvent);
+    on<ListFilesEvent>(_listFilesEvent);
+    on<UploadFilesEvent>(_uploadFilesEvent);
+    on<RestoreFilesEvent>(_restoreFilesEvent);
   }
 
   FutureOr<void> _signInWithGoogleEvent(
     SignInWithGoogleEvent event,
     Emitter<AuthState> emit,
   ) async {
+    /*
     GoogleSignIn googleSignIn;
     googleSignIn = GoogleSignIn.instance;
     await googleSignIn.initialize(
       serverClientId:
           "388129551140-v0nongit7h3qvp1fknj6bph2jblrfn2m.apps.googleusercontent.com",
     );
+
+    print("initialize complete");
+
     final authRes = await googleSignIn.authenticate(
       scopeHint: [drive.DriveApi.driveAppdataScope],
     );
+
+    print("auth res: ${authRes.email}");
 
     final authClient = await authRes.authorizationClient.authorizeScopes([
       drive.DriveApi.driveAppdataScope,
@@ -58,8 +65,44 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     DbServices.instance.store.close();
 
     await uploadTodoDb(accessToken: authClient.accessToken, dbPath: dir.path);
+    */
+
+    await _googleDriveService.signIn();
 
     // signInWithGoogle.call();
+  }
+
+  FutureOr<void> _listFilesEvent(
+    ListFilesEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    final files = await _googleDriveService.listFiles(maxResults: 10);
+    // await _googleDriveService.uploadTextFile("test", "test content");
+    files?.forEach((file) {
+      print("files >> id: ${file.id}, name: ${file.name}");
+    });
+  }
+
+  FutureOr<void> _uploadFilesEvent(
+    UploadFilesEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    final dbDirpath = _dbService.store.directoryPath;
+    print("dbpath >> $dbDirpath");
+    final dbFile = File("$dbDirpath/data.mdb");
+    final isExist = await dbFile.exists();
+    print("isExist >> $isExist");
+    if (isExist) {
+      await _googleDriveService.uploadFile(dbFile.path);
+    }
+  }
+
+  FutureOr<void> _restoreFilesEvent(RestoreFilesEvent event, Emitter<AuthState> emit) async {
+    final dbDirpath = _dbService.store.directoryPath;
+    print("dbpath >> $dbDirpath");
+    final dbFile = File("$dbDirpath/data.mdb");
+
+    await _googleDriveService.restoreDatabase("1ESZdol4xLMMqS6hX2sfqWj_5GXP5Gr97zFziRhycMt8sDbbrQw", dbFile.path);
   }
 }
 

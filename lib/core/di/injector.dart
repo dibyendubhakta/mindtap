@@ -55,5 +55,5 @@ Future<void> initDependencies() async {
   );
 
   // Bloc
-  sl.registerLazySingleton<AuthBloc>(() => AuthBloc(signInWithGoogle: sl()));
+  sl.registerLazySingleton<AuthBloc>(() => AuthBloc(dbService));
 }

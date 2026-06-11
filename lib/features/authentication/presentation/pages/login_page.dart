@@ -11,11 +11,17 @@ class LoginPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Login with google")),
-      body: BlocProvider(
-        create: (context) => bloc,
-        child: BlocConsumer<AuthBloc, AuthState>(
+    return BlocProvider(
+      create: (context) => bloc,
+      child: Scaffold(
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            bloc.add(ListFilesEvent());
+          },
+          child: Icon(Icons.refresh),
+        ),
+        appBar: AppBar(title: Text("Login with google")),
+        body: BlocConsumer<AuthBloc, AuthState>(
           listener: (context, state) {},
           builder: (context, state) {
             return Container(
@@ -26,6 +32,27 @@ class LoginPage extends StatelessWidget {
                       bloc.add(SignInWithGoogleEvent());
                     },
                     child: Text("Login"),
+                  ),
+
+                  ElevatedButton(
+                    onPressed: () {
+                      bloc.add(ListFilesEvent());
+                    },
+                    child: Text("Get latest"),
+                  ),
+
+                  ElevatedButton(
+                    onPressed: () {
+                      bloc.add(UploadFilesEvent());
+                    },
+                    child: Text("Upload"),
+                  ),
+                  const SizedBox(height: 20),
+                  ElevatedButton(
+                    onPressed: () {
+                      bloc.add(RestoreFilesEvent());
+                    },
+                    child: Text("Restore"),
                   ),
                 ],
               ),

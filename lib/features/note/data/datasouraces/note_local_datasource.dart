@@ -10,6 +10,10 @@ class NoteLocalDataSource {
     _noteBox = _dbServices.store.box<NoteModel>();
   }
 
+  String getDbDirectory() {
+    return _dbServices.store.directoryPath;
+  }
+
   /// Get all saved notes
   List<NoteModel> getAllNotes() {
     return _noteBox.getAll();
